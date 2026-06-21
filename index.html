@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>龍 Tetris — Dragon Blocks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="dragon-bg" aria-hidden="true">
+    <svg class="dragon-left" viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg">
+      <path d="M30 380 Q10 300 40 250 Q70 200 30 150 Q-10 100 30 50 Q50 20 80 40 Q100 60 90 90 Q80 120 100 150 Q120 180 110 220 Q100 260 130 290 Q160 320 150 360 Q140 400 100 390 Q60 380 30 380Z" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="55" cy="55" r="4" fill="currentColor"/>
+      <path d="M75 45 Q95 35 105 50" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M120 280 Q150 270 170 290 Q190 310 180 340" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M50 200 L20 190 M60 230 L25 235 M55 260 L20 270" stroke="currentColor" stroke-width="1"/>
+    </svg>
+    <svg class="dragon-right" viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg">
+      <path d="M170 380 Q190 300 160 250 Q130 200 170 150 Q210 100 170 50 Q150 20 120 40 Q100 60 110 90 Q120 120 100 150 Q80 180 90 220 Q100 260 70 290 Q40 320 50 360 Q60 400 100 390 Q140 380 170 380Z" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="145" cy="55" r="4" fill="currentColor"/>
+      <path d="M125 45 Q105 35 95 50" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M80 280 Q50 270 30 290 Q10 310 20 340" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M150 200 L180 190 M140 230 L175 235 M145 260 L180 270" stroke="currentColor" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <main class="app">
+    <header class="header">
+      <div class="seal">將</div>
+      <h1 class="title">龍 Tetris</h1>
+      <p class="subtitle">Dragon Blocks · 方块棋局</p>
+    </header>
+
+    <!-- Start Screen -->
+    <section id="start-screen" class="panel start-panel">
+      <div class="panel-inner">
+        <h2 class="panel-title">Enter the Arena</h2>
+        <p class="panel-desc">Choose your name and path. The dragon watches every move.</p>
+
+        <form id="start-form" class="start-form">
+          <label class="field-label" for="player-name">Warrior Name</label>
+          <input
+            type="text"
+            id="player-name"
+            class="field-input"
+            placeholder="Your name..."
+            maxlength="20"
+            autocomplete="nickname"
+            required
+          />
+
+          <fieldset class="difficulty-fieldset">
+            <legend class="field-label">Difficulty · 难度</legend>
+            <div class="difficulty-options">
+              <label class="difficulty-card">
+                <input type="radio" name="difficulty" value="easy" checked>
+                <span class="difficulty-inner">
+                  <span class="difficulty-icon">☯</span>
+                  <span class="difficulty-name">Easy · 易</span>
+                  <span class="difficulty-desc">Gentle descent — learn the patterns</span>
+                </span>
+              </label>
+              <label class="difficulty-card">
+                <input type="radio" name="difficulty" value="profi">
+                <span class="difficulty-inner profi">
+                  <span class="difficulty-icon">龍</span>
+                  <span class="difficulty-name">Profi · 专业</span>
+                  <span class="difficulty-desc">Dragon speed — for masters only</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn btn-primary">Begin Game · 开始</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Game Screen -->
+    <section id="game-screen" class="game-layout hidden">
+      <aside class="side-panel left-panel">
+        <div class="info-card">
+          <h3 class="info-label">Warrior</h3>
+          <p id="display-name" class="info-value">—</p>
+        </div>
+        <div class="info-card">
+          <h3 class="info-label">Mode</h3>
+          <p id="display-difficulty" class="info-value">—</p>
+        </div>
+        <div class="info-card">
+          <h3 class="info-label">Score · 分数</h3>
+          <p id="score" class="info-value score-value">0</p>
+        </div>
+        <div class="info-card">
+          <h3 class="info-label">Level · 层</h3>
+          <p id="level" class="info-value">1</p>
+        </div>
+        <div class="info-card">
+          <h3 class="info-label">Lines · 行</h3>
+          <p id="lines" class="info-value">0</p>
+        </div>
+        <div class="controls-hint">
+          <p>← → Move</p>
+          <p>↑ Rotate</p>
+          <p>↓ Soft drop</p>
+          <p>Space Hard drop</p>
+          <p>P Pause</p>
+        </div>
+        <button id="pause-btn" class="btn btn-secondary">Pause</button>
+        <button id="quit-btn" class="btn btn-ghost">Quit</button>
+      </aside>
+
+      <div class="board-wrapper">
+        <div class="board-frame">
+          <div class="corner corner-tl"></div>
+          <div class="corner corner-tr"></div>
+          <div class="corner corner-bl"></div>
+          <div class="corner corner-br"></div>
+          <canvas id="game-canvas" width="300" height="600" aria-label="Tetris game board"></canvas>
+        </div>
+        <div id="overlay" class="overlay hidden">
+          <p id="overlay-text" class="overlay-text">Paused</p>
+        </div>
+      </div>
+
+      <aside class="side-panel right-panel">
+        <div class="next-block">
+          <h3 class="info-label">Next · 下一个</h3>
+          <canvas id="next-canvas" width="120" height="120"></canvas>
+        </div>
+
+        <div class="leaderboard">
+          <h3 class="leaderboard-title">
+            <span class="leaderboard-icon">榜</span>
+            Hall of Dragons
+          </h3>
+          <p class="leaderboard-sub">Top Warriors</p>
+          <ol id="leaderboard-list" class="leaderboard-list"></ol>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Game Over Modal -->
+    <div id="game-over-modal" class="modal hidden" role="dialog" aria-labelledby="game-over-title">
+      <div class="modal-content panel">
+        <div class="panel-inner">
+          <h2 id="game-over-title" class="panel-title">Game Over · 结束</h2>
+          <p class="game-over-score">Score: <span id="final-score">0</span></p>
+          <p id="rank-message" class="rank-message"></p>
+          <div class="modal-actions">
+            <button id="play-again-btn" class="btn btn-primary">Play Again</button>
+            <button id="menu-btn" class="btn btn-secondary">Main Menu</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
